@@ -1,23 +1,29 @@
 # Minhas Finanças
 
-Aplicativo simples e instalável para controlar ganhos, gastos, categorias, orçamentos e metas. Os dados ficam salvos no próprio navegador do usuário.
+PWA de finanças pessoais com autenticação, dados individuais, foto de perfil, lançamentos fixos, orçamentos e reserva de emergência configurável.
 
-## Arquivos
+## Configurar o Supabase
 
-- `index.html`: estrutura do aplicativo
-- `style.css`: visual e responsividade
-- `script.js`: lançamentos, cálculos, filtros e armazenamento
-- `manifest.json`: instalação no celular
-- `sw.js`: funcionamento offline
-- `icon.svg`: ícone do aplicativo
+1. Crie um projeto no Supabase.
+2. Abra **SQL Editor** e execute todo o arquivo `supabase.sql`.
+3. Em **Project Settings → API**, copie a URL do projeto e a chave pública `anon`.
+4. Preencha esses dois valores em `config.js`.
+5. Em **Authentication → URL Configuration**, cadastre a URL publicada do aplicativo.
 
-## Publicar no GitHub Pages
+O banco usa Row Level Security: cada usuário acessa somente seus próprios lançamentos, limites, meta e perfil. As fotos são armazenadas no bucket `avatars`.
 
-1. Crie um repositório novo no GitHub.
-2. Envie todos os arquivos desta pasta para a raiz do repositório.
-3. Abra **Settings → Pages**.
-4. Em **Build and deployment**, selecione **Deploy from a branch**.
-5. Escolha a branch **main**, pasta **/(root)** e clique em **Save**.
-6. Aguarde o GitHub mostrar o endereço publicado.
+Sem as chaves do Supabase, o aplicativo oferece um modo local para testes. Nesse modo, os dados continuam apenas no navegador.
 
-Não é necessário instalar dependências nem executar comandos.
+## Funcionalidades
+
+- Cadastro e login por e-mail e senha
+- Perfil com nome e foto de até 2 MB
+- Ganhos e gastos comuns ou fixos mensais
+- Saldo negativo destacado em vermelho
+- Cores distintas por categoria no gráfico
+- Limites mensais editáveis por categoria
+- Reserva de emergência com meta definida pelo usuário
+
+## Publicação
+
+O projeto é estático e pode ser publicado no GitHub Pages. Envie todos os arquivos para a raiz do repositório e ative **Settings → Pages → Deploy from a branch**.
