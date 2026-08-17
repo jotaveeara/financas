@@ -19,6 +19,9 @@ Sem as chaves do Supabase, o aplicativo oferece um modo local para testes. Nesse
 - Cadastro e login por e-mail e senha
 - Perfil com nome e foto de até 2 MB
 - Ganhos e gastos comuns ou fixos mensais
+- Consulta por mês com totais de ganhos, gastos e saldo
+- Previsão dos próximos quatro meses baseada nas contas fixas
+- Evolução real do saldo nos últimos seis meses
 - Saldo negativo destacado em vermelho
 - Cores distintas por categoria no gráfico
 - Limites mensais editáveis por categoria
